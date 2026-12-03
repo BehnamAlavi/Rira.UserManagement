@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="Rira.UserManagement.Application.Contracts/Rira.UserManagement.Application.Contracts.csproj" Id="5515d71a-2ff9-4ad3-9419-2785553fa2d0" />
+    <Project Path="Rira.UserManagement.Application/Rira.UserManagement.Application.csproj" Id="dcea31cf-84d6-4e39-9851-a54cff710bdf" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Rira.UserManagement.Domain.Contracts/Rira.UserManagement.Domain.Contracts.csproj" Id="8ed07bcf-95bb-4abd-b849-ab876b4ee996" />
+    <Project Path="Rira.UserManagement.Domain/Rira.UserManagement.Domain.csproj" Id="1b0cc530-5b66-486d-8b2d-5e32bf8ed7cb" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Rira.UserManagement.Infrastructure.Persistence.KonnectES/Rira.UserManagement.Infrastructure.Persistence.KurrentDbES.csproj" Id="4b94a141-ed6d-44df-8155-c55c5f9edb64" />
+    <Project Path="Rira.UserManagement.Infrastructure.Contracts/Rira.UserManagement.Infrastructure.Contracts.csproj" Id="c1fff186-a994-4b73-959a-da1d4c838edd" />
+  </Folder>
+  <Folder Name="/Interface/" />
+</Solution>

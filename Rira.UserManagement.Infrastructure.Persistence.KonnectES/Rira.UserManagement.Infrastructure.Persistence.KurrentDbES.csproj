@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.36.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rira.UserManagement.Domain.Contracts\Rira.UserManagement.Domain.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Projection.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Framework.Core">
+      <HintPath>..\.dlls\Framework.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Framework.Domain">
+      <HintPath>..\.dlls\Framework.Domain.dll</HintPath>
+    </Reference>
+    <Reference Include="Framework.Infrastructure.Persistence.ES">
+      <HintPath>..\.dlls\Framework.Infrastructure.Persistence.ES.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

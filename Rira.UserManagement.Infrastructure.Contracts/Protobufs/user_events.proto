@@ -1,0 +1,18 @@
+﻿syntax = "proto3";
+
+package rira.usermanagement.events.v1;
+
+option csharp_namespace = "Rira.UserManagement.Infrastructure.Contracts.Protos";
+
+message UserCreatedProtoV1 {
+  int32 user_id = 1;
+  string name = 2;
+  string last_name = 3;
+  string email = 4;
+  string n_s_number = 5;
+}
+
+message UserNSNumberChangedProtoV1 {
+  int32 user_id = 1;
+  string new_n_s_number = 2;
+}
