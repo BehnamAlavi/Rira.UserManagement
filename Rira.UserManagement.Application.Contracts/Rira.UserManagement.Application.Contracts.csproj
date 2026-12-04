@@ -10,4 +10,16 @@
     <Folder Include="Dtos\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="Framework.Application">
+      <HintPath>..\.dlls\Framework.Application.dll</HintPath>
+    </Reference>
+    <Reference Include="Framework.Core">
+      <HintPath>..\.dlls\Framework.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Framework.Domain">
+      <HintPath>..\.dlls\Framework.Domain.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>

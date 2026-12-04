@@ -13,9 +13,9 @@ namespace Rira.UserManagement.Domain.Model
         public string LastName { get; private set; }
 
         public string NSNumber { get; private set; }
-        
 
-        public UserAggregate(UserId userId):base(userId)
+
+        public UserAggregate(UserId userId) : base(userId)
         {
         }
 
@@ -25,14 +25,23 @@ namespace Rira.UserManagement.Domain.Model
             Then((dynamic)domainEvent);
         }
 
+        //TODO: It can be devided into multiple methods.
+        public void FillUserInfo(DomainEvent domainEvent)
+        {
+            //Check possible invariants by calling methods.
+            Causes(domainEvent);
+        }
+
         private void Then(UserCreatedV1 userCreated)
         {
-            throw new NotImplementedException();
+            this.FirstName = userCreated.Name;
+            this.LastName = userCreated.LastName;
+            this.NSNumber = userCreated.NSNumber;
         }
 
         private void Then(UserNSNumberChangedV1 userNSNumberChanged)
         {
-            throw new NotImplementedException();
+            this.NSNumber = userNSNumberChanged.NewNSNUmber;
         }
     }
 }

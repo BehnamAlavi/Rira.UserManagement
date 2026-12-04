@@ -9,7 +9,29 @@
   <ItemGroup>
     <Folder Include="ProjectionHandlers\" />
     <Folder Include="QueryHandlers\" />
-    <Folder Include="CommandHandlers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rira.UserManagement.Application.Contracts\Rira.UserManagement.Application.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Domain.Contracts\Rira.UserManagement.Domain.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Domain\Rira.UserManagement.Domain.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Framework.Application">
+      <HintPath>..\.dlls\Framework.Application.dll</HintPath>
+    </Reference>
+    <Reference Include="Framework.Core">
+      <HintPath>..\.dlls\Framework.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Framework.Domain">
+      <HintPath>..\.dlls\Framework.Domain.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

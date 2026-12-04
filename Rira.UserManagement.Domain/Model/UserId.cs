@@ -6,9 +6,9 @@ using System.Text;
 namespace Rira.UserManagement.Domain.Model
 {
     //[AggRef(Name="UserAggregate")]
-    public class UserId : Id<int>
+    public class UserId : Id<Guid>
     {
-        public UserId(int id):base(id)
+        public UserId(Guid id):base(id)
         {
         }
     }
