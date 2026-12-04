@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.2" />
+    <PackageReference Include="EventStore.Client.Grpc.Streams" Version="23.3.9" />
+    <PackageReference Include="KurrentDb.Client" Version="1.6.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rira.UserManagement.Application.Contracts\Rira.UserManagement.Application.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Application\Rira.UserManagement.Application.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Persistence.KonnectES\Rira.UserManagement.Infrastructure.Persistence.KurrentDbES.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Framework.Core">
+      <HintPath>..\.dlls\Framework.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

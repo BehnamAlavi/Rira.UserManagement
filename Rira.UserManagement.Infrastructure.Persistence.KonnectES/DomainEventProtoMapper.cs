@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Rira.UserManagement.Infrastructure.Persistence.KonnectES
+namespace Rira.UserManagement.Infrastructure.Persistence.KurrentDbES
 {
     public class DomainEventProtoMapper : IDomainEventProtoMapper
     {

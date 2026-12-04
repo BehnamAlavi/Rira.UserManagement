@@ -8,8 +8,10 @@
     <Project Path="Rira.UserManagement.Domain/Rira.UserManagement.Domain.csproj" Id="1b0cc530-5b66-486d-8b2d-5e32bf8ed7cb" />
   </Folder>
   <Folder Name="/Infrastructure/">
-    <Project Path="Rira.UserManagement.Infrastructure.Persistence.KonnectES/Rira.UserManagement.Infrastructure.Persistence.KurrentDbES.csproj" Id="4b94a141-ed6d-44df-8155-c55c5f9edb64" />
     <Project Path="Rira.UserManagement.Infrastructure.Contracts/Rira.UserManagement.Infrastructure.Contracts.csproj" Id="c1fff186-a994-4b73-959a-da1d4c838edd" />
+    <Project Path="Rira.UserManagement.Infrastructure.Persistence.KonnectES/Rira.UserManagement.Infrastructure.Persistence.KurrentDbES.csproj" Id="4b94a141-ed6d-44df-8155-c55c5f9edb64" />
   </Folder>
-  <Folder Name="/Interface/" />
+  <Folder Name="/Interface/">
+    <Project Path="Rira.UserManagement.Api/Rira.UserManagement.Api.csproj" Id="b9acf5d6-bd4b-4c95-91f3-e83fc6d74470" />
+  </Folder>
 </Solution>

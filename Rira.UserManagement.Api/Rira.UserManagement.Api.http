@@ -1,0 +1,6 @@
+@Rira.UserManagement.Api_HostAddress = http://localhost:5288
+
+GET {{Rira.UserManagement.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

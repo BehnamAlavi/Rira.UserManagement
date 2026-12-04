@@ -1,5 +1,6 @@
 ﻿using Framework.Application;
 using Framework.Domain;
+using Framework.Infrastructure.Persistence.ES;
 using Rira.UserManagement.Application.Contracts.Commands;
 using Rira.UserManagement.Domain.Contracts.Events.Internal;
 using Rira.UserManagement.Domain.Model;

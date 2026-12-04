@@ -32,6 +32,9 @@
     <Reference Include="Framework.Domain">
       <HintPath>..\.dlls\Framework.Domain.dll</HintPath>
     </Reference>
+    <Reference Include="Framework.Infrastructure.Persistence.ES">
+      <HintPath>..\.dlls\Framework.Infrastructure.Persistence.ES.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>
