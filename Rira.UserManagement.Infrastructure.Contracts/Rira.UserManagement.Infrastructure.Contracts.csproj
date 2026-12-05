@@ -22,4 +22,13 @@
 		<Protobuf Include="Protobufs\user_events.proto" GrpcServices="None" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Reference Include="Framework.Core">
+	    <HintPath>..\.dlls\Framework.Core.dll</HintPath>
+	  </Reference>
+	  <Reference Include="Framework.Domain">
+	    <HintPath>..\.dlls\Framework.Domain.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+
 </Project>

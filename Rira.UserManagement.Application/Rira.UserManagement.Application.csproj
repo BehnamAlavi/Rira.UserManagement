@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="ProjectionHandlers\" />
     <Folder Include="QueryHandlers\" />
   </ItemGroup>
 
@@ -20,6 +19,7 @@
     <ProjectReference Include="..\Rira.UserManagement.Domain.Contracts\Rira.UserManagement.Domain.Contracts.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Domain\Rira.UserManagement.Domain.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Persistence\Rira.UserManagement.Infrastructure.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>

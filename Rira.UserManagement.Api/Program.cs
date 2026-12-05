@@ -1,8 +1,11 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using KurrentDB.Client;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Rira.UserManagement.Api;
 using Rira.UserManagement.Application.DIWireup;
+using Rira.UserManagement.Infrastructure.Persistence;
 using Rira.UserManagement.Infrastructure.Persistence.KurrentDbES;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +26,16 @@ builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
     containerBuilder.RegisterModule(new AutofacModuleApp());
     containerBuilder.RegisterModule(new AutofacModuleInfra());
 
+});
+
+builder.Services.AddDbContext<UserMngReadModelDbContext>(options =>
+{
+    var connectionString =
+        builder.Configuration.GetConnectionString("SqlServerUserBC")
+        ?? throw new InvalidOperationException(
+            "Connection string 'SqlServerUserBC' was not found.");
+
+    options.UseSqlServer(connectionString);
 });
 
 

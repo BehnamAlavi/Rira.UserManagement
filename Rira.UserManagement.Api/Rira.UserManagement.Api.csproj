@@ -10,12 +10,23 @@
     <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.2" />
     <PackageReference Include="EventStore.Client.Grpc.Streams" Version="23.3.9" />
     <PackageReference Include="KurrentDb.Client" Version="1.6.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Rira.UserManagement.Application.Contracts\Rira.UserManagement.Application.Contracts.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Application\Rira.UserManagement.Application.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Persistence.KonnectES\Rira.UserManagement.Infrastructure.Persistence.KurrentDbES.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Persistence\Rira.UserManagement.Infrastructure.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>
