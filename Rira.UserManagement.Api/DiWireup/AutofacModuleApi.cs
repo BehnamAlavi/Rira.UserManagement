@@ -1,5 +1,7 @@
 using Autofac;
 using KurrentDB.Client;
+using Rira.UserManagement.Infrastructure.Contracts.Projection.ProjectionReader;
+using Rira.UserManagement.Infrastructure.Projection;
 
 
 namespace Rira.UserManagement.Api;
@@ -27,6 +29,8 @@ public class AutofacModuleApi : Module
         })
         .AsSelf()
         .InstancePerLifetimeScope();
+
+        builder.RegisterType<ProjectionReaderService>().As<IProjectionReaderService>().InstancePerLifetimeScope();
 
     }
 }

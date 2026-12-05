@@ -27,6 +27,7 @@
     <ProjectReference Include="..\Rira.UserManagement.Application\Rira.UserManagement.Application.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Persistence.KonnectES\Rira.UserManagement.Infrastructure.Persistence.KurrentDbES.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Persistence\Rira.UserManagement.Infrastructure.Persistence.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Projection\Rira.UserManagement.Infrastructure.Projection.csproj" />
   </ItemGroup>
 
   <ItemGroup>

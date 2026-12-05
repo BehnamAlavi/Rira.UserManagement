@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Rira.UserManagement.Infrastructure.Contracts.Projection.ProjectionHandlers
 {
-    public interface IUserProjectionHandler : IEventHandler<UserCreatedV1>, IEventHandler<UserNSNumberChangedV1>
+    public interface IUserProjectionHandler : IDomainEventHandler<UserCreatedV1>, IDomainEventHandler<UserNSNumberChangedV1>
     {
     }
 }

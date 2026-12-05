@@ -24,4 +24,8 @@
     <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
 </Project>

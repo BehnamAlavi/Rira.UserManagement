@@ -23,7 +23,7 @@ namespace Rira.UserManagement.Application.Contracts.CommandHandlers
         {
             var userId = new UserId(Guid.NewGuid());
             var usrAggr = new UserAggregate(userId);
-            usrAggr.FillUserInfo(new UserCreatedV1 { UserId = userId.Value.ToString(), Name = command.Name, LastName = command.LastName, Email = command.Email, NSNumber = command.NSNumber, PublishTime = DateTime.Now });
+            usrAggr.FillUserInfo(new UserCreatedV1 { UserId = userId.Value.ToString(), Name = command.Name, LastName = command.LastName, Email = command.Email, NSNumber = command.NSNumber, PublishTime = DateTime.Now  });
             await this.userEventSourceRepository.AppendNew(usrAggr);
         }
 

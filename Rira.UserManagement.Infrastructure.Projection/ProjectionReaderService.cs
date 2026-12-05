@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using Autofac.Core.Lifetime;
 using Framework.Domain;
 using Framework.Infrastructure.Persistence.ES;
 using KurrentDB.Client;
@@ -20,6 +21,7 @@ namespace Rira.UserManagement.Infrastructure.Projection
         private readonly ILifetimeScope _lifetimeScope;
         private readonly KurrentDBClient _kurrentDBClient;
         private readonly IDomainEventProtoMapper _domainEventProtoMapper;
+        private readonly IDomainEventHandler<UserCreatedV1> domainEventHandler;
 
         public ProjectionReaderService(ILifetimeScope lifetimeScope, KurrentDBClient kurrentDBClient, IDomainEventProtoMapper domainEventProtoMapper)
         {
@@ -35,7 +37,7 @@ namespace Rira.UserManagement.Infrastructure.Projection
             var projectionCheckpointRepository = scope.Resolve<IProjectionCheckpointRepository>();
             var eventBus = scope.Resolve<IDomainEventBus>();
             var unitOfWork = scope.Resolve<UserMngReadModelDbContext>();
-            
+
             var checkpoint = await projectionCheckpointRepository.GetCheckpointAsync();
 
             var position = checkpoint is null
@@ -49,7 +51,6 @@ namespace Rira.UserManagement.Infrastructure.Projection
                 Direction.Forwards,
                 position);
 
-           
 
             await foreach (var resolvedEvent in events)
             {
@@ -81,22 +82,21 @@ namespace Rira.UserManagement.Infrastructure.Projection
 
 
                     // Publish event using the same lifetime scope.
-                    await eventBus.Publish(domainEvent);
+                    await eventBus.Publish((dynamic)domainEvent);
 
                     // Save checkpoint after successful processing.
                     if (resolvedEvent.OriginalPosition is { } eventPosition)
                     {
-                        await projectionCheckpointRepository.AddOrUpdateAsync(new ProjectionCheckpoint { CommitPosition = eventPosition.CommitPosition, PreparePosition = eventPosition.PreparePosition });
+                        await projectionCheckpointRepository.AddOrUpdateAsync(new ProjectionCheckpoint { ProjectionName="", UpdatedAt= DateTime.Now, CommitPosition = eventPosition.CommitPosition, PreparePosition = eventPosition.PreparePosition });
                     }
 
                     await unitOfWork.SaveChangesAsync();
-
                     await transaction.CommitAsync();
                 }
                 catch
                 {
                     await transaction.RollbackAsync();
-                    throw;
+                   
                 }
             }
         }

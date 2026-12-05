@@ -16,10 +16,10 @@ namespace Rira.UserManagement.Application.EventBus
         {
             this.lifetimeScope = lifetimeScope;
         }
-        public async Task Publish<T>(T domainEvent) where T : DomainEvent
+        public async Task Publish<T>(T domainEvent) where T : IDomainEvent
         {
-            var concreteHandler = lifetimeScope.Resolve<IEventHandler<T>>();
-            concreteHandler.Handle(domainEvent);
+            var concreteHandler = lifetimeScope.Resolve<IDomainEventHandler<T>>();
+            await concreteHandler.Handle(domainEvent);
         }
     }
 }

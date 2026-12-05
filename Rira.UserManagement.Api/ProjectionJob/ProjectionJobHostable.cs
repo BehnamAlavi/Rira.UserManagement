@@ -1,15 +1,17 @@
-﻿namespace Rira.UserManagement.Api.ProjectionJob
+﻿using Rira.UserManagement.Infrastructure.Contracts.Projection.ProjectionReader;
+
+namespace Rira.UserManagement.Api.ProjectionJob
 {
     public class ProjectionJobHostable : IHostedService
     {
-
-        public ProjectionJobHostable()
+        private readonly IProjectionReaderService projectionReaderService;
+        public ProjectionJobHostable(IProjectionReaderService projectionReaderService)
         {
-            
+            this.projectionReaderService = projectionReaderService;
         }
-        public Task StartAsync(CancellationToken cancellationToken)
+        public async Task StartAsync(CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            await this.projectionReaderService.ReadAndPublish();
         }
 
         public Task StopAsync(CancellationToken cancellationToken)
