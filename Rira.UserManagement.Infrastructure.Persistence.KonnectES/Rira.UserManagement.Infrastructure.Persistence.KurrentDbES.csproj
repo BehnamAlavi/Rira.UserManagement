@@ -14,7 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Rira.UserManagement.Domain.Contracts\Rira.UserManagement.Domain.Contracts.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
-    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Projection.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
+    <ProjectReference Include="..\Rira.UserManagement.Infrastructure.Contracts\Rira.UserManagement.Infrastructure.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
