@@ -66,6 +66,17 @@ namespace Rira.UserManagement.Infrastructure.Projection
                     if (eventRecord.EventType.StartsWith("$"))
                         continue;
 
+                    if (resolvedEvent.OriginalPosition is not { } eventPosition)
+                        continue;
+
+                    // Skip events already processed.
+                    if (checkpoint is not null &&
+                        (eventPosition.CommitPosition < checkpoint.CommitPosition ||
+                        (eventPosition.CommitPosition == checkpoint.CommitPosition && eventPosition.PreparePosition <= checkpoint.PreparePosition)))
+                    {
+                        continue;
+                    }
+
                     DomainEvent domainEvent = null;
 
                     try
@@ -85,7 +96,7 @@ namespace Rira.UserManagement.Infrastructure.Projection
                     await eventBus.Publish((dynamic)domainEvent);
 
                     // Save checkpoint after successful processing.
-                    if (resolvedEvent.OriginalPosition is { } eventPosition)
+                    //if (resolvedEvent.OriginalPosition is { } eventPosition)
                     {
                         await projectionCheckpointRepository.AddOrUpdateAsync(new ProjectionCheckpoint { ProjectionName="user_proj", UpdatedAt= DateTime.Now, CommitPosition = eventPosition.CommitPosition, PreparePosition = eventPosition.PreparePosition });
                     }

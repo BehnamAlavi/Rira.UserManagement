@@ -48,7 +48,7 @@ builder.Services.AddScoped<IDbConnection>(sp =>
         builder.Configuration.GetConnectionString("SqlServerUserBC")));
 
 
-//builder.Services.AddHostedService<ProjectionJobHostable>();
+builder.Services.AddHostedService<ProjectionJobHostable>();
 
 
 var app = builder.Build();
