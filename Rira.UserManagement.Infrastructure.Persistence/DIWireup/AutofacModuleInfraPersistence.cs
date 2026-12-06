@@ -1,6 +1,7 @@
 
 using Autofac;
 using Rira.UserManagement.Infrastructure.Contracts.Projection.Repositories;
+using Rira.UserManagement.Infrastructure.Persistence.Dapper;
 
 
 
@@ -12,5 +13,6 @@ public class AutofacModuleInfraPersistence : Module
     {
         builder.RegisterType<ProjectionCheckpointRepository>().As<IProjectionCheckpointRepository>().InstancePerLifetimeScope();
         builder.RegisterType<UserWriteRepository>().As<IUserWriteRepository>().InstancePerLifetimeScope();
+        builder.RegisterType<UserReadRepository>().As<IUserReadRepository>().InstancePerLifetimeScope();
     }
 }

@@ -24,6 +24,7 @@ namespace Rira.UserManagement.Application.Contracts.CommandHandlers
             var userId = new UserId(Guid.NewGuid());
             var usrAggr = new UserAggregate(userId);
             usrAggr.FillUserInfo(new UserCreatedV1 { UserId = userId.Value.ToString(), Name = command.Name, LastName = command.LastName, Email = command.Email, NSNumber = command.NSNumber, PublishTime = DateTime.Now  });
+            //TODO: Can write a resiliency policy for when the KurrentDb is not available, including a retry and saving the events into a document store or a file.
             await this.userEventSourceRepository.AppendNew(usrAggr);
         }
 

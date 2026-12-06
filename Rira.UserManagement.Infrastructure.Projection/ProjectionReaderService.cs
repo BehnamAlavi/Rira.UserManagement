@@ -87,7 +87,7 @@ namespace Rira.UserManagement.Infrastructure.Projection
                     // Save checkpoint after successful processing.
                     if (resolvedEvent.OriginalPosition is { } eventPosition)
                     {
-                        await projectionCheckpointRepository.AddOrUpdateAsync(new ProjectionCheckpoint { ProjectionName="", UpdatedAt= DateTime.Now, CommitPosition = eventPosition.CommitPosition, PreparePosition = eventPosition.PreparePosition });
+                        await projectionCheckpointRepository.AddOrUpdateAsync(new ProjectionCheckpoint { ProjectionName="user_proj", UpdatedAt= DateTime.Now, CommitPosition = eventPosition.CommitPosition, PreparePosition = eventPosition.PreparePosition });
                     }
 
                     await unitOfWork.SaveChangesAsync();

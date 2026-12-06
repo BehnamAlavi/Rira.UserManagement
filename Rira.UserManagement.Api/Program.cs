@@ -1,6 +1,7 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using KurrentDB.Client;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Rira.UserManagement.Api;
@@ -9,6 +10,7 @@ using Rira.UserManagement.Application.DIWireup;
 using Rira.UserManagement.Infrastructure.Persistence;
 using Rira.UserManagement.Infrastructure.Persistence.DIWireup;
 using Rira.UserManagement.Infrastructure.Persistence.KurrentDbES;
+using System.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,8 +43,12 @@ builder.Services.AddDbContext<UserMngReadModelDbContext>(options =>
     options.UseSqlServer(connectionString);
 });
 
+builder.Services.AddScoped<IDbConnection>(sp =>
+    new SqlConnection(
+        builder.Configuration.GetConnectionString("SqlServerUserBC")));
 
-builder.Services.AddHostedService<ProjectionJobHostable>();
+
+//builder.Services.AddHostedService<ProjectionJobHostable>();
 
 
 var app = builder.Build();

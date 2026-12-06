@@ -41,16 +41,14 @@ namespace Rira.UserManagement.Api.Controllers
         {
             try
             {
-
                 var command = new CreateUser { Name = userCreateVm.Name, LastName= userCreateVm.LastName, NSNumber = userCreateVm.NsNum, Email=userCreateVm.Email };
-                
                 await _commandBus.Dispatch<CreateUser>(command);
 
                 return Ok("اطلاعات کاربر دریافت شد، برای ویرایش حذف میتوانید از صفحه مربوطه به این عملیات اقدام نمایید.");
             }
             catch(Exception e)
             {
-                return BadRequest(e);
+                return BadRequest("بروز خطا در سمت سرور");
             }
         }
 

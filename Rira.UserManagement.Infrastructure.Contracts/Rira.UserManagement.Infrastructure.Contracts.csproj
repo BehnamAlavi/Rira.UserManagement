@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Rira.UserManagement.Application.Contracts\Rira.UserManagement.Application.Contracts.csproj" />
     <ProjectReference Include="..\Rira.UserManagement.Domain.Contracts\Rira.UserManagement.Domain.Contracts.csproj" />
   </ItemGroup>
 
